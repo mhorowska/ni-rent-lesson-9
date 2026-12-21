@@ -1,0 +1,9 @@
+[lint]
+select = ["ALL"]
+ignore = [
+    "CPY001",  # Brak copyright notice - nie jest potrzebny w demo projekcie
+    "T201",    # print() - używane celowo w demo
+    "D203",    # Konflikt z D211 (blank line before class docstring)
+    "D213",    # Konflikt z D212 (multiline docstring summary)
+    "COM812",  # Konflikt z formatorem (trailing comma)
+]
