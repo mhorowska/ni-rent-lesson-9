@@ -1,22 +1,26 @@
-"""Manager class for handling apartment management operations."""
+"""
+Manager class for handling apartment management operations.
+"""
 
+from typing import List
 from datetime import datetime
 
 from src.models import (
     Apartment,
-    ApartmentEvent,
-    ApartmentSettlement,
     Bill,
     Parameters,
     Tenant,
+    ApartmentEvent,
     TenantBlacklistEntry,
     TenantSettlement,
     Transfer,
+    ApartmentSettlement,
 )
 
 
 class Manager:
-    """Manager class responsible for loading data and providing methods
+    """
+    Manager class responsible for loading data and providing methods
     to manage apartments, tenants, transfers, bills, and apartment events.
     """
 
@@ -50,7 +54,7 @@ class Manager:
 
     def generate_apartment_events_report(
         self, apartment_key: str, only_unsolved: bool = True
-    ) -> list[ApartmentEvent]:
+    ) -> List[ApartmentEvent]:
         """Generate a report of apartment events for a given apartment key."""
         if apartment_key not in self.apartments:
             raise ValueError("Apartment key does not exist")
@@ -112,7 +116,7 @@ class Manager:
 
     def create_tenants_settlements(
         self, apartment_settlement: ApartmentSettlement
-    ) -> list[TenantSettlement] | None:
+    ) -> List[TenantSettlement] | None:
         """Create tenant settlements based on the apartment settlement."""
         if apartment_settlement.month < 1 or apartment_settlement.month > 12:
             raise ValueError("Month must be between 1 and 12")
@@ -138,7 +142,7 @@ class Manager:
             for tenant in tenants_in_apartment
         ]
 
-    def get_debtors(self, apartment_key: str, year: int, month: int) -> list[str]:
+    def get_debtors(self, apartment_key: str, year: int, month: int) -> List[str]:
         """Get a list of tenant names (debtors) for a given apartment key, year, and month."""
         if month < 1 or month > 12:
             raise ValueError("Month must be between 1 and 12")
@@ -171,7 +175,7 @@ class Manager:
             for transfer in self.transfers
             if transfer.settlement_year == year and transfer.settlement_month == month
         )
-        return round(total_income * tax_rate, 2)
+        return round(total_income * tax_rate, 0)
 
     def check_deposits(self) -> float:
         """Check if the total deposits from tenants cover the total due amounts."""
